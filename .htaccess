@@ -1,0 +1,35 @@
+RewriteEngine On
+RewriteBase /Lottery_Management_System/
+
+# Redirect root to index.php
+RewriteRule ^$ index.php [L]
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)/?$ $1.php [NC,L]
+
+# Handle student section
+RewriteRule ^student/dashboard/?$ student/dashboard.php [NC,L]
+RewriteRule ^student/login/?$ student/login.php [NC,L]
+RewriteRule ^student/logout/?$ student/logout.php [NC,L]
+RewriteRule ^student/change-password/?$ student/change_password.php [NC,L]
+RewriteRule ^student/join-lottery/?$ student/join_lottery.php [NC,L]
+RewriteRule ^student/results/?$ student/results.php [NC,L]
+RewriteRule ^student/lotteries/?$ student/lotteries.php [NC,L]
+
+# Handle admin section
+RewriteRule ^admin/dashboard/?$ admin/index.php [NC,L]
+RewriteRule ^admin/login/?$ admin/login.php [NC,L]
+RewriteRule ^admin/logout/?$ admin/logout.php [NC,L]
+RewriteRule ^admin/participants/?$ admin/participants.php [NC,L]
+
+# Main pages
+RewriteRule ^home/?$ index.php [NC,L]
+RewriteRule ^register/?$ registration.php [NC,L]
+RewriteRule ^results$ results.php [L]
+RewriteRule ^login$ login.php [L]
+RewriteRule ^logout$ logout.php [L]
+RewriteRule ^lotteries$ lotteries.php [L,NC]
+RewriteRule ^winners$ winners.php [L,NC]

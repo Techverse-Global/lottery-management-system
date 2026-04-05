@@ -1,0 +1,89 @@
+:root {
+  /* Primary Lottery Brand Colors - Blue Theme */
+  --lottery-royal-blue: #1e3a8a;
+  --lottery-deep-blue: #0f172a;
+  --lottery-navy: #1e40af;
+  --lottery-bright-blue: #3b82f6;
+  --lottery-sky-blue: #60a5fa;
+  --lottery-light-blue: #dbeafe;
+
+  /* Gold/Yellow Jackpot Colors */
+  --lottery-gold: #fbbf24;
+  --lottery-gold-light: #fcd34d;
+  --lottery-gold-dark: #d97706;
+  --lottery-yellow: #f59e0b;
+  --lottery-amber: #fbbf24;
+  --lottery-cream: #fef3c7;
+
+  /* Complementary Accent Colors */
+  --lottery-purple: #7c3aed;
+  --lottery-royal-purple: #6d28d9;
+  --lottery-emerald: #10b981;
+  --lottery-success: #059669;
+  --lottery-ruby: #dc2626;
+  --lottery-coral: #f97316;
+
+  /* Neutral Colors */
+  --lottery-white: #ffffff;
+  --lottery-snow: #f8fafc;
+  --lottery-cloud: #f1f5f9;
+  --lottery-mist: #e2e8f0;
+  --lottery-slate: #64748b;
+  --lottery-charcoal: #334155;
+  --lottery-ink: #0f172a;
+
+  /* Legacy aliases for compatibility */
+  --estam-navy: var(--lottery-royal-blue);
+  --estam-navy-deep: var(--lottery-deep-blue);
+  --estam-gold: var(--lottery-gold);
+  --estam-gold-soft: var(--lottery-cream);
+  --estam-ink: var(--lottery-ink);
+  --estam-muted: var(--lottery-slate);
+  --estam-surface: var(--lottery-snow);
+  --estam-surface-strong: var(--lottery-cloud);
+  --estam-white: var(--lottery-white);
+  --estam-success: var(--lottery-success);
+  --estam-danger: var(--lottery-ruby);
+  --estam-warning: var(--lottery-yellow);
+  --wauu-blue: var(--lottery-royal-blue);
+  --electric-yellow: var(--lottery-gold);
+  --soft-white: var(--lottery-snow);
+  --charcoal: var(--lottery-charcoal);
+
+  /* Typography */
+  --font-primary: 'Manrope', 'Poppins', system-ui, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 20px rgba(30, 58, 138, 0.08);
+  --shadow-md: 0 8px 30px rgba(30, 58, 138, 0.12);
+  --shadow-lg: 0 20px 50px rgba(30, 58, 138, 0.18);
+  --shadow-gold: 0 8px 30px rgba(251, 191, 36, 0.25);
+  --shadow-glow: 0 0 40px rgba(251, 191, 36, 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Container Widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+

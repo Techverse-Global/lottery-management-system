@@ -1,0 +1,2090 @@
+body {
+    font-family: var(--font-primary);
+    background:
+        radial-gradient(ellipse at 10% 20%, rgba(251, 191, 36, 0.12) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(30, 58, 138, 0.08) 0%, transparent 40%),
+        linear-gradient(180deg, var(--lottery-snow) 0%, var(--lottery-cloud) 100%);
+    color: var(--lottery-ink);
+    min-height: 100vh;
+}
+
+/* Floating gold particles animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.8), 0 0 60px rgba(251, 191, 36, 0.4); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+a {
+    color: inherit;
+}
+
+.estam-navbar {
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-navy) 100%) !important;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 30px rgba(30, 58, 138, 0.25), 0 0 60px rgba(251, 191, 36, 0.1);
+    padding: 1rem 0;
+    border-bottom: 2px solid var(--lottery-gold);
+}
+
+.navbar-brand {
+    color: var(--estam-white) !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.navbar-brand small {
+    display: block;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.brand-mark {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.95rem;
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 50%, var(--lottery-gold) 100%);
+    background-size: 200% auto;
+    color: var(--lottery-royal-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    animation: shimmer 3s linear infinite, pulse-gold 2s ease-in-out infinite;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-weight: 600;
+    padding: 0.75rem 0.95rem !important;
+    border-radius: 999px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--estam-white) !important;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--estam-white);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.92rem;
+}
+
+.btn {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 0.8rem 1.35rem;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-navy) 50%, var(--lottery-bright-blue) 100%);
+    background-size: 200% auto;
+    border-color: transparent;
+    box-shadow: 0 8px 25px rgba(30, 58, 138, 0.3);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-position: right center;
+    box-shadow: 0 12px 35px rgba(30, 58, 138, 0.4);
+    border-color: transparent;
+}
+
+.btn-outline-light {
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--lottery-gold);
+    color: var(--lottery-gold);
+}
+
+.btn-light {
+    color: var(--lottery-royal-blue);
+    background: linear-gradient(135deg, var(--lottery-white) 0%, var(--lottery-cream) 100%);
+    border: 2px solid var(--lottery-gold);
+    font-weight: 700;
+}
+
+.btn-light:hover {
+    background: linear-gradient(135deg, var(--lottery-cream) 0%, var(--lottery-gold-light) 100%);
+    border-color: var(--lottery-gold-dark);
+    box-shadow: var(--shadow-gold);
+}
+
+.page-shell {
+    padding: 2rem 0 4rem;
+}
+
+.hero-panel,
+.feature-card,
+.info-card,
+.auth-card,
+.result-card,
+.empty-state,
+.card,
+.metric-card,
+.directory-card {
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow-sm);
+}
+
+.hero-panel {
+    background:
+        linear-gradient(135deg, var(--lottery-deep-blue) 0%, var(--lottery-royal-blue) 50%, var(--lottery-navy) 100%),
+        radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+    color: var(--lottery-white);
+    overflow: hidden;
+    position: relative;
+    padding: 3rem;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 0 20px 60px rgba(30, 58, 138, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.hero-panel::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--lottery-gold), var(--lottery-purple), var(--lottery-gold));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.hero-panel::after {
+    content: '';
+    position: absolute;
+    width: 20rem;
+    height: 20rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.4) 0%, transparent 60%);
+    top: -8rem;
+    right: -6rem;
+    animation: pulse-gold 3s ease-in-out infinite;
+}
+
+.hero-panel h1,
+.section-heading h2,
+.auth-brand h1 {
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--lottery-gold);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+}
+
+.hero-panel p.lead,
+.hero-copy {
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 40rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+}
+
+.hero-stat-grid,
+.metric-grid,
+.feature-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.hero-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 2rem;
+}
+
+.metric-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.feature-grid {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.spotlight-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.5rem;
+}
+
+.metric-card,
+.feature-card,
+.directory-card,
+.info-card,
+.result-card {
+    padding: 1.4rem;
+}
+
+.metric-card .metric-label,
+.hero-stat .metric-label {
+    color: var(--estam-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.metric-value,
+.hero-stat h3 {
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 800;
+    color: var(--estam-navy);
+    margin: 0;
+}
+
+.hero-stat {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 1.2rem;
+    padding: 1.2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-stat .metric-label,
+.hero-stat small {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-showcase {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    border-radius: 1.5rem;
+    padding: 1.4rem;
+    backdrop-filter: blur(10px);
+}
+
+.hero-showcase::before {
+    content: '';
+    position: absolute;
+    inset: auto 1rem 1rem auto;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.5), transparent 70%);
+    animation: pulse-gold 2.5s ease-in-out infinite;
+}
+
+.hero-ticket {
+    position: relative;
+    background: linear-gradient(135deg, rgba(255,255,255,0.98) 0%, var(--lottery-cream) 100%);
+    color: var(--lottery-royal-blue);
+    border-radius: 1.4rem;
+    padding: 1.5rem;
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2), 0 0 0 3px rgba(251, 191, 36, 0.3);
+    border: 1px solid var(--lottery-gold);
+    overflow: hidden;
+}
+
+.hero-ticket::before,
+.hero-ticket::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--lottery-royal-blue);
+    transform: translateY(-50%);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+.hero-ticket::before {
+    left: -0.75rem;
+}
+
+.hero-ticket::after {
+    right: -0.75rem;
+}
+
+.ticket-kicker {
+    color: var(--lottery-gold-dark);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ticket-kicker::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--lottery-gold);
+    border-radius: 50%;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.ticket-title {
+    font-weight: 800;
+    margin: 0.5rem 0;
+    font-size: 1.25rem;
+    background: linear-gradient(135deg, var(--lottery-royal-blue), var(--lottery-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ticket-meta {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    color: var(--estam-muted);
+    font-size: 0.92rem;
+}
+
+.ticket-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.section-heading p {
+    color: var(--estam-muted);
+    max-width: 42rem;
+}
+
+.status-chip,
+.badge {
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    font-weight: 700;
+}
+
+.status-chip.open,
+.badge.bg-success {
+    background: rgba(30, 122, 83, 0.12) !important;
+    color: var(--estam-success) !important;
+}
+
+.status-chip.pending,
+.badge.bg-secondary {
+    background: rgba(102, 112, 133, 0.14) !important;
+    color: var(--estam-muted) !important;
+}
+
+.status-chip.winner {
+    background: rgba(202, 164, 95, 0.18);
+    color: #7a5a20;
+}
+
+.surface-section {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.95) 100%);
+    border: 2px solid rgba(30, 58, 138, 0.08);
+    border-radius: 1.8rem;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.surface-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lottery-gold), var(--lottery-purple), var(--lottery-bright-blue), var(--lottery-gold));
+    background-size: 300% 100%;
+    animation: shimmer 5s linear infinite;
+}
+
+.opportunity-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    background:
+        linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(254, 243, 199, 0.3) 100%),
+        linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid rgba(251, 191, 36, 0.2);
+    transition: all var(--transition-normal);
+}
+
+.opportunity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-gold), var(--shadow-md);
+    border-color: rgba(251, 191, 36, 0.5);
+}
+
+.opportunity-card::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 0.5rem;
+    background: linear-gradient(90deg, var(--lottery-gold), var(--lottery-purple), var(--lottery-bright-blue));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+}
+
+.opportunity-card h3 {
+    margin-top: 1rem;
+}
+
+.opportunity-card .opportunity-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+}
+
+.mini-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.mini-stat {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.05) 0%, rgba(251, 191, 36, 0.05) 100%);
+    border-radius: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    transition: all var(--transition-fast);
+}
+
+.mini-stat:hover {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.08) 0%, rgba(251, 191, 36, 0.1) 100%);
+    border-color: rgba(251, 191, 36, 0.4);
+    transform: translateY(-2px);
+}
+
+.mini-stat span {
+    display: block;
+    color: var(--estam-muted);
+    font-size: 0.82rem;
+    margin-bottom: 0.25rem;
+}
+
+.mini-stat strong {
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--lottery-royal-blue), var(--lottery-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.process-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.process-step {
+    position: relative;
+    padding: 1.4rem;
+    border-radius: 1.35rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(219, 234, 254, 0.5) 100%);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid rgba(30, 58, 138, 0.1);
+    transition: all var(--transition-normal);
+}
+
+.process-step:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+.process-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-purple) 100%);
+    color: var(--lottery-white);
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+}
+
+.highlight-band {
+    background:
+        linear-gradient(135deg, var(--lottery-deep-blue) 0%, var(--lottery-royal-blue) 50%, var(--lottery-purple) 100%),
+        radial-gradient(circle at 10% 50%, rgba(251, 191, 36, 0.2) 0%, transparent 40%);
+    color: var(--lottery-white);
+    border-radius: 1.8rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.highlight-band::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(251, 191, 36, 0.03) 10px,
+        rgba(251, 191, 36, 0.03) 20px
+    );
+    animation: shimmer 20s linear infinite;
+}
+
+.highlight-band p,
+.highlight-band .text-muted {
+    color: rgba(255,255,255,0.74) !important;
+}
+
+.winner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+}
+
+.winner-card {
+    border-radius: 1.4rem;
+    padding: 1.4rem;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.98) 0%, rgba(254, 243, 199, 0.4) 100%);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.winner-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-gold);
+    border-color: rgba(251, 191, 36, 0.6);
+}
+
+.winner-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.3) 0%, transparent 70%);
+}
+
+.winner-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-shell {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 1.5rem;
+}
+
+.search-panel {
+    border-radius: 1.6rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(244,247,251,0.9));
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(15,39,71,0.08);
+    padding: 1.6rem;
+}
+
+.application-shell {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+}
+
+.application-note-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.table-card {
+    overflow: hidden;
+}
+
+.table {
+margin-bottom: 0;
+}
+
+.table thead th {
+background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-navy) 100%);
+color: var(--lottery-white);
+border: 0;
+font-weight: 700;
+text-transform: uppercase;
+font-size: 0.85rem;
+letter-spacing: 0.05em;
+}
+
+.table tbody td {
+border-color: var(--lottery-gold);
+padding: 1rem 0.85rem;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+border-radius: 1rem;
+border-color: var(--lottery-gold);
+min-height: 3.25rem;
+background: var(--lottery-white);
+}
+
+.form-control:focus,
+.form-select:focus {
+border-color: var(--lottery-gold);
+box-shadow: 0 0 0 0.25rem rgba(251, 191, 36, 0.2);
+background: var(--lottery-white);
+}
+
+.input-group-text {
+background: linear-gradient(135deg, var(--lottery-cream) 0%, var(--lottery-white) 100%);
+color: var(--lottery-royal-blue);
+border-color: var(--lottery-gold);
+}
+
+.helper-text,
+.text-muted {
+color: var(--estam-muted) !important;
+}
+
+.site-footer {
+    margin-top: 3rem;
+    padding: 3rem 0 1.8rem;
+    background:
+        linear-gradient(180deg, var(--lottery-deep-blue) 0%, #020617 100%),
+        radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+    color: rgba(255, 255, 255, 0.82);
+    border-top: 3px solid var(--lottery-gold);
+    position: relative;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--lottery-gold), var(--lottery-purple), var(--lottery-gold), transparent);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 2rem;
+}
+
+.footer-kicker {
+    color: var(--lottery-gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+}
+
+.footer-copy {
+    max-width: 34rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li + li {
+    margin-top: 0.75rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.92rem;
+}
+
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    padding: 2rem;
+}
+
+.auth-brand {
+    margin-bottom: 1.5rem;
+}
+
+.auth-brand p {
+    color: var(--estam-muted);
+}
+
+.empty-state {
+    padding: 2rem;
+    text-align: center;
+}
+
+.icon-badge {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+    color: var(--lottery-gold-dark);
+    border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.55rem 0.95rem;
+    font-weight: 700;
+}
+
+.result-won {
+    background: rgba(30, 122, 83, 0.12);
+    color: var(--estam-success);
+}
+
+.result-winner {
+    background: rgba(30, 122, 83, 0.12);
+    color: var(--estam-success);
+}
+
+.result-lost {
+    background: rgba(180, 35, 24, 0.12);
+    color: var(--estam-danger);
+}
+
+.result-not-selected {
+    background: rgba(180, 35, 24, 0.12);
+    color: var(--estam-danger);
+}
+
+.result-waiting {
+    background: rgba(183, 121, 31, 0.14);
+    color: var(--estam-warning);
+}
+
+.fade-in {
+    animation: fadeIn 0.45s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-shell {
+    padding: 2rem 0 4rem;
+}
+
+.panel-card {
+    border: 0;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+}
+
+.dashboard-hero {
+    background:
+        linear-gradient(135deg, var(--lottery-deep-blue) 0%, var(--lottery-royal-blue) 50%, var(--lottery-purple) 100%),
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.3), transparent 30%);
+    color: var(--lottery-white);
+    border-radius: 1.75rem;
+    padding: 2.2rem;
+    overflow: hidden;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+    position: relative;
+}
+
+.dashboard-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lottery-gold), var(--lottery-purple), var(--lottery-gold));
+}
+
+.dashboard-hero p,
+.dashboard-hero .text-muted {
+    color: rgba(255, 255, 255, 0.74) !important;
+}
+
+.dashboard-stat {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.25rem;
+    padding: 1.1rem 1.2rem;
+}
+
+.dashboard-stat small {
+    display: block;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-stat strong {
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.panel-header h2,
+.panel-header h3,
+.panel-header h4 {
+    margin-bottom: 0;
+}
+
+.lottery-tile,
+.winner-tile,
+.timeline-item {
+    border: 2px solid rgba(251, 191, 36, 0.2);
+    border-radius: 1.2rem;
+    padding: 1.15rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 243, 199, 0.2) 100%);
+    transition: all var(--transition-fast);
+}
+
+.lottery-tile:hover,
+.winner-tile:hover,
+.timeline-item:hover {
+    border-color: rgba(251, 191, 36, 0.4);
+    box-shadow: var(--shadow-sm);
+}
+
+.lottery-tile + .lottery-tile,
+.winner-tile + .winner-tile,
+.timeline-item + .timeline-item {
+    margin-top: 0.9rem;
+}
+
+.lottery-meta,
+.inline-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    color: var(--estam-muted);
+    font-size: 0.92rem;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.5fr;
+    gap: 1.5rem;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: end;
+}
+
+.soft-table tbody tr:hover {
+    background: rgba(15, 39, 71, 0.03);
+}
+
+.soft-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.45rem 0.8rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.soft-badge.open {
+    background: rgba(30, 122, 83, 0.12);
+    color: var(--estam-success);
+}
+
+.soft-badge.completed {
+    background: rgba(15, 39, 71, 0.12);
+    color: var(--estam-navy);
+}
+
+.soft-badge.winner {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+    color: var(--lottery-gold-dark);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.soft-badge.participant {
+    background: rgba(102, 112, 133, 0.14);
+    color: var(--estam-muted);
+}
+
+@media (max-width: 991.98px) {
+    .navbar-actions {
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .hero-panel {
+        padding: 2rem;
+    }
+
+    .hero-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .spotlight-grid,
+    .search-shell,
+    .application-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .process-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .page-shell {
+        padding-top: 1.25rem;
+    }
+
+    .surface-section,
+    .auth-card,
+    .metric-card,
+    .feature-card,
+    .directory-card,
+    .info-card,
+    .result-card,
+    .empty-state {
+        padding: 1.25rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .mini-stat-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   PROFESSIONAL HOME PAGE STYLES
+   ============================================ */
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 4rem 0 5rem;
+    background: linear-gradient(135deg, var(--lottery-deep-blue) 0%, var(--lottery-royal-blue) 50%, var(--lottery-navy) 100%);
+    overflow: hidden;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 40%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 20px);
+    animation: shimmer 30s linear infinite;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    color: var(--lottery-gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(10px);
+}
+
+.hero-badge i {
+    color: var(--lottery-gold);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 50%, var(--lottery-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 540px;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+.btn-outline-white {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-outline-white:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+    color: white;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 100%);
+    color: var(--lottery-royal-blue);
+    font-weight: 700;
+    box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+    background: linear-gradient(135deg, var(--lottery-gold-light) 0%, var(--lottery-gold) 100%);
+    box-shadow: 0 8px 30px rgba(251, 191, 36, 0.4);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    border: 2px solid var(--lottery-gold);
+    color: var(--lottery-gold);
+    font-weight: 600;
+}
+
+.btn-outline-gold:hover {
+    background: rgba(251, 191, 36, 0.1);
+    color: var(--lottery-gold);
+}
+
+.btn-white {
+    background: white;
+    color: var(--lottery-royal-blue);
+    font-weight: 700;
+}
+
+.btn-white:hover {
+    background: var(--lottery-snow);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.3);
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Hero Stats */
+.hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+.stat-icon-large {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 100%);
+    color: var(--lottery-royal-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-icon-large.blue {
+    background: linear-gradient(135deg, var(--lottery-bright-blue) 0%, var(--lottery-sky-blue) 100%);
+    color: white;
+}
+
+.stat-icon-large.purple {
+    background: linear-gradient(135deg, var(--lottery-purple) 0%, var(--lottery-royal-purple) 100%);
+    color: white;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Hero Card */
+.hero-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    border: 2px solid var(--lottery-gold);
+}
+
+.hero-card.empty {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: white;
+}
+
+.hero-card.empty .card-title,
+.hero-card.empty .card-description {
+    color: white;
+}
+
+.empty-icon {
+    width: 5rem;
+    height: 5rem;
+    background: rgba(251, 191, 36, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+    color: var(--lottery-gold);
+    animation: float 3s ease-in-out infinite;
+}
+
+.featured-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 100%);
+    color: var(--lottery-royal-blue);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.hero-card .card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--lottery-ink);
+    margin-bottom: 0.75rem;
+}
+
+.hero-card .card-description {
+    color: var(--lottery-slate);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(30, 58, 138, 0.05) 100%);
+    padding: 1.2rem;
+    border-radius: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.countdown-item {
+    text-align: center;
+}
+
+.countdown-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--lottery-royal-blue), var(--lottery-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    color: var(--lottery-slate);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.countdown-divider {
+    width: 1px;
+    height: 3rem;
+    background: linear-gradient(180deg, transparent, rgba(30, 58, 138, 0.2), transparent);
+}
+
+/* Section Styles */
+.features-section,
+.lotteries-section,
+.how-it-works-section {
+    padding: 5rem 0;
+}
+
+.winners-section {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-navy) 100%);
+    position: relative;
+}
+
+.winners-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+}
+
+.winners-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+.section-header {
+    margin-bottom: 3rem;
+}
+
+.section-header.center {
+    text-align: center;
+}
+
+.section-header.row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(30, 58, 138, 0.1) 100%);
+    color: var(--lottery-royal-blue);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+}
+
+.winners-section .section-badge {
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--lottery-gold);
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--lottery-ink);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.winners-section .section-title {
+    color: white;
+}
+
+.section-description {
+    font-size: 1.1rem;
+    color: var(--lottery-slate);
+    max-width: 600px;
+}
+
+.winners-section .section-description {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid rgba(30, 58, 138, 0.08);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--lottery-gold), var(--lottery-purple));
+    transform: scaleX(0);
+    transition: transform var(--transition-normal);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+.feature-icon {
+    width: 4rem;
+    height: 4rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(251, 191, 36, 0.1) 100%);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--lottery-gold-dark);
+    margin-bottom: 1.5rem;
+    border: 2px solid rgba(251, 191, 36, 0.3);
+}
+
+.feature-icon.blue {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+    color: var(--lottery-bright-blue);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.feature-icon.purple {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(124, 58, 237, 0.1) 100%);
+    color: var(--lottery-purple);
+    border-color: rgba(124, 58, 237, 0.3);
+}
+
+.feature-icon.pink {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.2) 0%, rgba(236, 72, 153, 0.1) 100%);
+    color: #ec4899;
+    border-color: rgba(236, 72, 153, 0.3);
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--lottery-ink);
+    margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+    color: var(--lottery-slate);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Lotteries Section */
+.lotteries-section {
+    background: linear-gradient(180deg, var(--lottery-snow) 0%, white 100%);
+}
+
+.lotteries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.lottery-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.8rem;
+    border: 2px solid rgba(30, 58, 138, 0.08);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.lottery-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--lottery-gold), var(--lottery-purple), var(--lottery-bright-blue));
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+}
+
+.lottery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-gold), var(--shadow-md);
+    border-color: rgba(251, 191, 36, 0.3);
+}
+
+.lottery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.status-badge {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-badge.open {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--lottery-success);
+}
+
+.entries-count {
+    font-size: 0.9rem;
+    color: var(--lottery-slate);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.lottery-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--lottery-ink);
+    margin-bottom: 0.75rem;
+}
+
+.lottery-description {
+    color: var(--lottery-slate);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.lottery-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(30, 58, 138, 0.1);
+}
+
+.draw-date,
+.days-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--lottery-slate);
+}
+
+.draw-date i,
+.days-left i {
+    color: var(--lottery-gold);
+}
+
+.empty-lotteries {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(30, 58, 138, 0.03);
+    border-radius: 1.5rem;
+    border: 2px dashed rgba(30, 58, 138, 0.15);
+}
+
+.empty-icon-large {
+    width: 6rem;
+    height: 6rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.2) 0%, rgba(30, 58, 138, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 3rem;
+    color: var(--lottery-gold-dark);
+}
+
+/* How It Works Section */
+.how-it-works-section {
+    background: white;
+}
+
+.steps-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 250px;
+    max-width: 320px;
+    background: white;
+    border: 2px solid rgba(30, 58, 138, 0.1);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+    transition: all var(--transition-normal);
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(251, 191, 36, 0.4);
+    box-shadow: var(--shadow-lg);
+}
+
+.step-number {
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-purple) 100%);
+    color: white;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border: 4px solid white;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+}
+
+.step-icon {
+    width: 4.5rem;
+    height: 4.5rem;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(30, 58, 138, 0.1) 100%);
+    border-radius: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.2rem;
+    color: var(--lottery-royal-blue);
+}
+
+.step-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--lottery-ink);
+    margin-bottom: 0.75rem;
+}
+
+.step-card p {
+    color: var(--lottery-slate);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.step-connector {
+    font-size: 2rem;
+    color: var(--lottery-gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    50% { opacity: 0.5; transform: translateX(5px); }
+}
+
+/* Winners Grid */
+.winners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.winner-card-modern {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    padding: 1.25rem;
+    backdrop-filter: blur(10px);
+    transition: all var(--transition-normal);
+}
+
+.winner-card-modern:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.winner-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--lottery-royal-blue);
+    flex-shrink: 0;
+}
+
+.winner-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.winner-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.winner-prize {
+    font-size: 0.9rem;
+    color: var(--lottery-gold);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.winner-date {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.winner-badge {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: linear-gradient(135deg, var(--lottery-gold) 0%, var(--lottery-gold-light) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--lottery-royal-blue);
+    flex-shrink: 0;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.empty-winners {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 4rem 0 0;
+    background: white;
+}
+
+.cta-card {
+    background: linear-gradient(135deg, var(--lottery-royal-blue) 0%, var(--lottery-purple) 100%);
+    border-radius: 2rem;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.cta-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 50%, rgba(251, 191, 36, 0.2) 0%, transparent 50%);
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+}
+
+.cta-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.cta-content p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.cta-decoration {
+    position: relative;
+    z-index: 1;
+    width: 200px;
+    height: 200px;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 4rem;
+    height: 4rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--lottery-gold);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.floating-icon.icon-1 {
+    top: 0;
+    left: 0;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-icon.icon-2 {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    animation: float 4s ease-in-out infinite 1s;
+}
+
+.floating-icon.icon-3 {
+    bottom: 0;
+    left: 30%;
+    animation: float 4s ease-in-out infinite 2s;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .hero-section .container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .hero-content {
+        text-align: center;
+    }
+    
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-cta {
+        justify-content: center;
+    }
+    
+    .hero-stats {
+        justify-content: center;
+    }
+    
+    .hero-card {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .cta-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+    
+    .cta-content {
+        max-width: 100%;
+    }
+    
+    .cta-buttons {
+        justify-content: center;
+    }
+    
+    .cta-decoration {
+        display: none;
+    }
+    
+    .steps-container {
+        flex-direction: column;
+    }
+    
+    .step-connector {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding: 3rem 0 4rem;
+        min-height: auto;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .stat-item {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+    }
+    
+    .hero-cta .btn {
+        width: 100%;
+    }
+    
+    .features-section,
+    .lotteries-section,
+    .how-it-works-section,
+    .winners-section {
+        padding: 3rem 0;
+    }
+    
+    .features-grid,
+    .lotteries-grid,
+    .winners-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .step-card {
+        min-width: 100%;
+    }
+    
+    .section-header.row-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .cta-card {
+        padding: 2.5rem 1.5rem;
+    }
+    
+    .cta-content h2 {
+        font-size: 1.8rem;
+    }
+}
+
